@@ -1,0 +1,15 @@
+{
+  "name": "codebase-next",
+  "version": "0.1.0",
+  "description": "What to improve next in your JavaScript or TypeScript code: measured from the code and its git history, ready to hand to an AI agent.",
+  "keywords": ["codebase", "technical-debt", "refactoring", "code-quality", "test-coverage", "circular-dependencies", "duplicate-code", "ai-agent", "claude-code", "cli"],
+  "license": "MIT",
+  "type": "module",
+  "bin": { "codebase-next": "bin/codebase-next.mjs" },
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.mjs" }, "./package.json": "./package.json" },
+  "types": "./src/index.d.ts",
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/haszno-labs/codebase-next.git" }
+}
