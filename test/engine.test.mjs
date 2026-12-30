@@ -439,7 +439,9 @@ test('odd values give one sentence or no harm', () => {
   for (const days of ['x', -1, 0, 1.5, NaN, 1e9]) assert.throws(() => measure({ cwd: root, days }), /^Error: days must be a whole number from 1 to 99999\.$/, String(days))
   assert.equal(measure({ cwd: root, days: 99_999 }).commits, 1)
   execFileSync('git', ['-c', 'user.name=T', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', 'commit', '-q', '--allow-empty', '-m', 'late'], { cwd: root, env: { ...process.env, GIT_COMMITTER_DATE: '@300000000000 +0000' } })
-  assert.throws(() => measure({ cwd: root }), /^Error: The last commit has a date that cannot be right/)
+  // Git for Windows turns this date into a possible one by itself.
+  if (process.platform === 'win32') assert.equal(measure({ cwd: root }).total.files, 1)
+  else assert.throws(() => measure({ cwd: root }), /^Error: The last commit has a date that cannot be right/)
 })
 
 /** Runs `action` with a program called git in `folder`, found through this PATH. */
